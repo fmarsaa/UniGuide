@@ -1,0 +1,78 @@
+
+┌─────────────────────────────────────────────────────────┐
+│ A new version of Flutter is available!                  │
+│                                                         │
+│ To update to the latest version, run "flutter upgrade". │
+└─────────────────────────────────────────────────────────┘
+Analyzing flutter_app...                                        
+
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement - lib\screens\admin_dashboard_screen.dart:444:51 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement - lib\screens\admin_dashboard_screen.dart:545:58 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement - lib\screens\admin_dashboard_screen.dart:547:77 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement - lib\screens\admin_dashboard_screen.dart:948:39 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement - lib\screens\admin_dashboard_screen.dart:979:56 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement - lib\screens\admin_dashboard_screen.dart:981:75 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement - lib\screens\admin_dashboard_screen.dart:1046:48 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement - lib\screens\admin_dashboard_screen.dart:1048:67 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement - lib\screens\auth_screen.dart:576:54 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement - lib\screens\auth_screen.dart:581:56 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement - lib\screens\auth_screen.dart:623:43 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement - lib\screens\auth_screen.dart:663:47 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement - lib\screens\auth_screen.dart:666:57 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement - lib\screens\auth_screen.dart:905:61 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement - lib\screens\email_verification_screen.dart:115:54 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement - lib\screens\email_verification_screen.dart:118:58 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement - lib\screens\email_verification_screen.dart:146:56 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement - lib\screens\email_verification_screen.dart:149:60 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement - lib\screens\profile_setup_screen.dart:615:55 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement - lib\screens\programme_catalog_screen.dart:191:45 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement - lib\screens\programme_catalog_screen.dart:217:64 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement - lib\screens\programme_detail_screen.dart:37:41 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement - lib\screens\programme_detail_screen.dart:48:54 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement - lib\screens\recommendations_screen.dart:96:41 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement - lib\screens\recommendations_screen.dart:127:58 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement - lib\screens\recommendations_screen.dart:222:59 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement - lib\screens\recommendations_screen.dart:227:33 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement - lib\screens\splash_screen.dart:66:48 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement - lib\screens\splash_screen.dart:78:48 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement - lib\screens\splash_screen.dart:104:58 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement - lib\screens\splash_screen.dart:109:60 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement - lib\screens\splash_screen.dart:141:56 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement - lib\screens\splash_screen.dart:144:58 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement - lib\screens\splash_screen.dart:164:45 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement - lib\screens\splash_screen.dart:196:43 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement - lib\screens\splash_screen.dart:205:43 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement - lib\screens\what_if_screen.dart:185:45 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement - lib\widgets\admin_charts.dart:201:66 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement - lib\widgets\shap_bars.dart:153:54 - deprecated_member_use
+
+39 issues found. (ran in 659.9s)
+analyze exit 1
+00:00 +0: loading C:/Users/fatma/Downloads/testing2/flutter_app/test/admin_charts_test.dart
+00:00 +0: C:/Users/fatma/Downloads/testing2/flutter_app/test/csv_test.dart: every cell is quoted so commas never split a row
+00:00 +1: C:/Users/fatma/Downloads/testing2/flutter_app/test/csv_test.dart: quotes inside a cell are doubled
+00:00 +2: C:/Users/fatma/Downloads/testing2/flutter_app/test/csv_test.dart: line breaks inside a cell stay inside that cell
+00:00 +3: C:/Users/fatma/Downloads/testing2/flutter_app/test/csv_test.dart: missing values become empty cells
+00:00 +4: C:/Users/fatma/Downloads/testing2/flutter_app/test/career_note_card_test.dart: the card names the programme and the grade that is short
+00:02 +4: C:/Users/fatma/Downloads/testing2/flutter_app/test/report_service_test.dart: the report is a real PDF file
+Helvetica has no Unicode support see https://github.com/DavBfr/dart_pdf/wiki/Fonts-Management
+Helvetica-Bold has no Unicode support see https://github.com/DavBfr/dart_pdf/wiki/Fonts-Management
+00:02 +5: C:/Users/fatma/Downloads/testing2/flutter_app/test/career_note_card_test.dart: the card names the programme and the grade that is short
+00:02 +5: C:/Users/fatma/Downloads/testing2/flutter_app/test/report_service_test.dart: a programme name with characters the PDF font cannot draw does not break the report
+Helvetica has no Unicode support see https://github.com/DavBfr/dart_pdf/wiki/Fonts-Management
+Helvetica-Bold has no Unicode support see https://github.com/DavBfr/dart_pdf/wiki/Fonts-Management
+00:02 +6: C:/Users/fatma/Downloads/testing2/flutter_app/test/career_note_card_test.dart: the card names the programme and the grade that is short
+00:02 +6: C:/Users/fatma/Downloads/testing2/flutter_app/test/report_service_test.dart: a report can be built with no recommendations or grades
+Helvetica has no Unicode support see https://github.com/DavBfr/dart_pdf/wiki/Fonts-Management
+Helvetica-Bold has no Unicode support see https://github.com/DavBfr/dart_pdf/wiki/Fonts-Management
+00:02 +7: C:/Users/fatma/Downloads/testing2/flutter_app/test/career_note_card_test.dart: the card names the programme and the grade that is short
+00:02 +8: C:/Users/fatma/Downloads/testing2/flutter_app/test/career_note_card_test.dart: the card names the programme and the grade that is short
+00:02 +9: C:/Users/fatma/Downloads/testing2/flutter_app/test/admin_charts_test.dart: a bar chart with counts draws without an error
+00:02 +10: C:/Users/fatma/Downloads/testing2/flutter_app/test/admin_charts_test.dart: a bar chart with counts draws without an error
+00:02 +11: C:/Users/fatma/Downloads/testing2/flutter_app/test/admin_charts_test.dart: the registration line says so when nobody has registered
+00:02 +12: C:/Users/fatma/Downloads/testing2/flutter_app/test/admin_charts_test.dart: a donut chart lists each part with its count and share
+00:03 +13: C:/Users/fatma/Downloads/testing2/flutter_app/test/admin_charts_test.dart: the journey bars give each step as a share of the students registered
+00:03 +14: C:/Users/fatma/Downloads/testing2/flutter_app/test/admin_charts_test.dart: the journey bars show a message when nobody has registered
+00:03 +15: C:/Users/fatma/Downloads/testing2/flutter_app/test/admin_charts_test.dart: a ranked list with nothing in it shows the given message
+00:03 +16: All tests passed!
+test exit 0

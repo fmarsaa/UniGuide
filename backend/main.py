@@ -24,9 +24,6 @@ import hashlib
 import json
 import logging
 import os
-import subprocess
-import sys
-import threading
 import time
 from collections import defaultdict, deque
 from contextlib import asynccontextmanager
@@ -237,87 +234,7 @@ def model_version() -> str:
         return "unknown"
 
 
-# ---------------------------------------------------------------------------
-# Model retrain/rollback (admin-triggered)
-# ---------------------------------------------------------------------------
-# Retraining runs the evaluation protocol (which refits and saves the deployment
-# model last) and then exports the dashboard metrics for the new model.
-TRAIN_SCRIPT_PATHS = [
-    os.path.join(os.path.dirname(__file__), "train_evaluate.py"),
-    os.path.join(os.path.dirname(__file__), "export_model_metrics.py"),
-]
-MODEL_BACKUPS_DIR = os.path.join(os.path.dirname(__file__), "model_backups")
 METRICS_PATH = os.path.join(os.path.dirname(__file__), "model_metrics_v4.json")
-# Backups of the deployed model: uniguide_xgb_v4_<timestamp>.joblib. Backups of the
-# earlier skills-trained model use a different name and cannot serve this API.
-BACKUP_PREFIX = MODEL_FILENAME.rsplit(".", 1)[0] + "_"
-BACKUP_SUFFIX = ".joblib"
-
-
-def _backup_current_model() -> None:
-    import shutil
-
-    if os.path.isfile(MODEL_PATH):
-        os.makedirs(MODEL_BACKUPS_DIR, exist_ok=True)
-        stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-        shutil.copy(MODEL_PATH, os.path.join(MODEL_BACKUPS_DIR, f"{BACKUP_PREFIX}{stamp}{BACKUP_SUFFIX}"))
-        if os.path.isfile(METRICS_PATH):
-            shutil.copy(METRICS_PATH, os.path.join(MODEL_BACKUPS_DIR, f"model_metrics_{stamp}.json"))
-
-# In-memory only (single-process FYP scope, not Firestore-backed) - a
-# retrain genuinely in progress is always tied to this one running server
-# process anyway, so there's nothing meaningful to persist across restarts.
-_training_status: Dict[str, Optional[str]] = {
-    "running": False, "startedAt": None, "finishedAt": None, "lastError": None,
-}
-
-
-def _run_retrain_subprocess(actor: str) -> None:
-    """Runs the training scripts as genuinely separate OS processes (not
-    a thread in this one) - this machine's available RAM is tight enough
-    that a second full-parallelism model fit sharing memory with the
-    already-running live server risked an out-of-memory failure (observed
-    directly during development). TRAIN_N_JOBS=2 caps the child's own
-    parallelism further for the same reason. If the child process OOMs or
-    crashes, this server keeps serving the model it already has loaded -
-    it never shares the crash."""
-    db = get_db()
-    try:
-        env = {**os.environ, "TRAIN_N_JOBS": "2"}
-        _backup_current_model()
-        for script in TRAIN_SCRIPT_PATHS:
-            result = subprocess.run(
-                [sys.executable, script],
-                cwd=os.path.dirname(__file__),
-                env=env,
-                capture_output=True,
-                text=True,
-                timeout=3600,
-            )
-            if result.returncode != 0:
-                raise RuntimeError(f"{os.path.basename(script)} exited {result.returncode}: {result.stderr[-2000:]}")
-        _load_model()  # hot-reload the freshly-trained pipeline into this process
-        _training_status["lastError"] = None
-        if db is not None:
-            db.collection("audit_logs").document().set({
-                "action": "Model Retrained",
-                "actor": actor,
-                "details": "Retrain completed successfully; new model hot-reloaded.",
-                "timestamp": fb_firestore.SERVER_TIMESTAMP,
-            })
-    except Exception as e:
-        logger.exception("Admin-triggered retrain failed.")
-        _training_status["lastError"] = str(e)
-        if db is not None:
-            db.collection("audit_logs").document().set({
-                "action": "Model Retrain Failed",
-                "actor": actor,
-                "details": str(e)[:500],
-                "timestamp": fb_firestore.SERVER_TIMESTAMP,
-            })
-    finally:
-        _training_status["running"] = False
-        _training_status["finishedAt"] = datetime.now(timezone.utc).isoformat()
 
 
 # ---------------------------------------------------------------------------
@@ -1319,86 +1236,6 @@ def remove_admin(uid: str, decoded: dict = Depends(require_admin)):
         "timestamp": fb_firestore.SERVER_TIMESTAMP,
     })
     return {"status": "removed"}
-
-
-@app.post("/api/admin/model/retrain")
-def trigger_retrain(decoded: dict = Depends(require_admin)):
-    if _training_status["running"]:
-        raise HTTPException(status_code=409, detail="A retrain is already in progress.")
-    _training_status["running"] = True
-    _training_status["startedAt"] = datetime.now(timezone.utc).isoformat()
-    _training_status["lastError"] = None
-    actor = decoded.get("email") or decoded["uid"]
-    threading.Thread(target=_run_retrain_subprocess, args=(actor,), daemon=True).start()
-    return {"started": True}
-
-
-@app.get("/api/admin/model/status")
-def model_training_status(decoded: dict = Depends(require_admin)):
-    return dict(_training_status)
-
-
-@app.get("/api/admin/model/backups")
-def list_model_backups(decoded: dict = Depends(require_admin)):
-    if not os.path.isdir(MODEL_BACKUPS_DIR):
-        return []
-    backups = []
-    for fname in os.listdir(MODEL_BACKUPS_DIR):
-        if not fname.startswith(BACKUP_PREFIX) or not fname.endswith(BACKUP_SUFFIX):
-            continue
-        timestamp = fname[len(BACKUP_PREFIX):-len(BACKUP_SUFFIX)]
-        entry = {"timestamp": timestamp}
-        metrics_path = os.path.join(MODEL_BACKUPS_DIR, f"model_metrics_{timestamp}.json")
-        if os.path.isfile(metrics_path):
-            try:
-                import json
-                with open(metrics_path) as f:
-                    metrics = json.load(f)
-                entry["accuracy"] = metrics.get("accuracy")
-                entry["weightedF1"] = metrics.get("weighted_f1")
-                entry["nClasses"] = metrics.get("n_classes")
-            except Exception:
-                pass
-        backups.append(entry)
-    backups.sort(key=lambda b: b["timestamp"], reverse=True)
-    return backups
-
-
-class ModelRestorePayload(BaseModel):
-    timestamp: str
-
-
-@app.post("/api/admin/model/restore")
-def restore_model_backup(body: ModelRestorePayload, decoded: dict = Depends(require_admin)):
-    import shutil
-
-    if _training_status["running"]:
-        raise HTTPException(status_code=409, detail="A retrain is already in progress.")
-
-    backup_pkl = os.path.join(MODEL_BACKUPS_DIR, f"{BACKUP_PREFIX}{body.timestamp}{BACKUP_SUFFIX}")
-    backup_metrics = os.path.join(MODEL_BACKUPS_DIR, f"model_metrics_{body.timestamp}.json")
-    if not os.path.isfile(backup_pkl):
-        raise HTTPException(status_code=404, detail="No backup with that timestamp exists.")
-
-    db = get_db()
-    # Back up the CURRENT model before overwriting it, same as every normal
-    # retrain already does - a restore is itself reversible, never a
-    # one-way trip.
-    _backup_current_model()
-
-    shutil.copy(backup_pkl, MODEL_PATH)
-    if os.path.isfile(backup_metrics):
-        shutil.copy(backup_metrics, METRICS_PATH)
-    _load_model()
-
-    if db is not None:
-        db.collection("audit_logs").document().set({
-            "action": "Model Restored",
-            "actor": decoded.get("email") or decoded["uid"],
-            "details": f"Restored model backup from {body.timestamp}",
-            "timestamp": fb_firestore.SERVER_TIMESTAMP,
-        })
-    return {"restored": body.timestamp}
 
 
 @app.get("/api/admin/feedback")

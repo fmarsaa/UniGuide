@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'package:flutter/material.dart';
 import '../models/programme.dart';
 import '../data/programme_repository.dart';
@@ -47,9 +46,6 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
   bool _isLoadingFeedback = true;
   String? _feedbackError;
 
-  double? _modelAccuracy;
-  double? _modelWeightedF1;
-
   List<Map<String, dynamic>> _freshnessFlags = [];
   bool _isLoadingFreshness = true;
   bool _isRunningFreshnessCheck = false;
@@ -71,12 +67,6 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
   final TextEditingController _addAdminController = TextEditingController();
   bool _isAddingAdmin = false;
 
-  Map<String, dynamic> _trainingStatus = {'running': false};
-  bool _isTriggeringRetrain = false;
-  String? _retrainMessage;
-  List<Map<String, dynamic>> _modelBackups = [];
-  bool _isLoadingBackups = true;
-  Timer? _trainingPollTimer;
 
   Map<String, dynamic>? _popularity;
   bool _isLoadingPopularity = true;
@@ -95,12 +85,9 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
     _loadAdminProgrammes();
     _loadAuditLogs();
     _loadStudentFeedback();
-    _loadModelMetrics();
     _loadFreshnessFlags();
     _loadFreshnessHistory();
     _loadAdmins();
-    _loadTrainingStatus();
-    _loadModelBackups();
     _loadPopularity();
     _loadActivity();
     _loadOverview();
@@ -108,7 +95,6 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
 
   @override
   void dispose() {
-    _trainingPollTimer?.cancel();
     _catalogSearchController.dispose();
     _auditSearchController.dispose();
     _addAdminController.dispose();
@@ -299,119 +285,6 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
     }
   }
 
-  Future<void> _loadTrainingStatus() async {
-    try {
-      final status = await ApiService.fetchModelTrainingStatus();
-      if (!mounted) return;
-      final wasRunning = _trainingStatus['running'] == true;
-      setState(() => _trainingStatus = status);
-      if (status['running'] == true) {
-        _trainingPollTimer ??= Timer.periodic(const Duration(seconds: 5), (_) => _loadTrainingStatus());
-      } else {
-        _trainingPollTimer?.cancel();
-        _trainingPollTimer = null;
-        if (wasRunning) {
-          // A poll just caught the transition from running -> finished -
-          // refresh everything a completed retrain could have changed.
-          _loadModelMetrics();
-          _loadModelBackups();
-          _loadAuditLogs();
-        }
-      }
-    } on ApiException {
-      // Non-critical - the status banner just won't update this cycle.
-    }
-  }
-
-  Future<void> _triggerRetrain() async {
-    setState(() {
-      _isTriggeringRetrain = true;
-      _retrainMessage = null;
-    });
-    try {
-      await ApiService.triggerModelRetrain();
-      setState(() => _retrainMessage = 'Retrain started - this takes a few minutes.');
-      await _loadTrainingStatus();
-    } on ApiException catch (e) {
-      setState(() => _retrainMessage = 'Could not start retrain: ${e.message}');
-    } finally {
-      if (mounted) setState(() => _isTriggeringRetrain = false);
-    }
-  }
-
-  void _confirmRetrain() {
-    showDialog(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: const Text('Retrain the model?'),
-        content: const Text(
-          'This regenerates the training data and refits the model from scratch - it typically takes a '
-          'few minutes and runs as a separate process so the app keeps working normally while it runs. The new '
-          'model is hot-loaded automatically when it finishes.',
-        ),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
-          ElevatedButton(
-            onPressed: () {
-              Navigator.pop(ctx);
-              _triggerRetrain();
-            },
-            child: const Text('Start Retrain'),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Future<void> _loadModelBackups() async {
-    setState(() => _isLoadingBackups = true);
-    try {
-      final backups = await ApiService.fetchModelBackups();
-      if (mounted) setState(() {
-        _modelBackups = backups;
-        _isLoadingBackups = false;
-      });
-    } on ApiException {
-      if (mounted) setState(() => _isLoadingBackups = false);
-    }
-  }
-
-  void _confirmRestore(Map<String, dynamic> backup) {
-    showDialog(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: const Text('Restore this model version?'),
-        content: Text(
-          'The current model will be backed up first, then replaced with the version from ${backup['timestamp']}. '
-          'This is reversible - restoring again later can bring today\'s model back.',
-        ),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
-          ElevatedButton(
-            onPressed: () async {
-              Navigator.pop(ctx);
-              try {
-                await ApiService.restoreModelBackup(backup['timestamp'] as String);
-                await _loadModelMetrics();
-                await _loadModelBackups();
-                if (mounted) {
-                  ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Model restored')));
-                }
-              } on ApiException catch (e) {
-                if (mounted) {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(content: Text('Could not restore: ${e.message}'), backgroundColor: Colors.redAccent),
-                  );
-                }
-              }
-            },
-            child: const Text('Restore'),
-          ),
-        ],
-      ),
-    );
-  }
-
   Future<void> _loadPopularity() async {
     setState(() => _isLoadingPopularity = true);
     try {
@@ -422,21 +295,6 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
       });
     } on ApiException {
       if (mounted) setState(() => _isLoadingPopularity = false);
-    }
-  }
-
-  Future<void> _loadModelMetrics() async {
-    try {
-      final health = await ApiService.fetchHealth();
-      final metrics = health['model_metrics'] as Map<String, dynamic>?;
-      if (metrics != null && mounted) {
-        setState(() {
-          _modelAccuracy = (metrics['accuracy'] as num?)?.toDouble();
-          _modelWeightedF1 = (metrics['weighted_f1'] as num?)?.toDouble();
-        });
-      }
-    } on ApiException {
-      // Non-critical: metric cards just fall back to "—".
     }
   }
 
@@ -1139,24 +997,9 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
           ),
           const SizedBox(height: 16),
 
-          // Performance & Model Metrics (from the last training run's model_metrics.json)
           Row(
             children: [
-              _buildMetricCard(
-                'Model Accuracy',
-                _modelAccuracy != null ? '${(_modelAccuracy! * 100).toStringAsFixed(1)}%' : '—',
-                Icons.analytics,
-                const Color(0xFF0EA5A4),
-              ),
-              const SizedBox(width: 10),
               _buildMetricCard('Degree Catalog', '${_displayedProgrammes.length}', Icons.school, const Color(0xFF6366F1)),
-              const SizedBox(width: 10),
-              _buildMetricCard(
-                'Weighted F1-Score',
-                _modelWeightedF1 != null ? '${(_modelWeightedF1! * 100).toStringAsFixed(1)}%' : '—',
-                Icons.check_circle,
-                const Color(0xFFF59E0B),
-              ),
             ],
           ),
           const SizedBox(height: 22),
@@ -1554,20 +1397,6 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
   }
 
   Widget _buildAdminsTab() {
-    final left = <Widget>[
-          Text(
-            'Model Management',
-            style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: AppColors.textPrimary(context)),
-          ),
-          const SizedBox(height: 4),
-          Text(
-            'Retrain the model from scratch, or roll back to a previous version.',
-            style: TextStyle(fontSize: 12, color: AppColors.textSecondary(context)),
-          ),
-          const SizedBox(height: 12),
-          _buildModelManagementSection(context),
-          const SizedBox(height: 22),
-    ];
     final right = <Widget>[
           Text(
             'Administrators',
@@ -1582,91 +1411,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
           _buildAdminsSection(context),
           const SizedBox(height: 24),
     ];
-    return _twoColumnPage(const <Widget>[], left, right);
-  }
-
-  Widget _buildModelManagementSection(BuildContext context) {
-    final isRunning = _trainingStatus['running'] == true;
-    return Container(
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: AppColors.cardBackground(context),
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: AppColors.cardBorder(context)),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Expanded(
-                child: Text(
-                  _modelAccuracy != null
-                      ? 'Current model: ${(_modelAccuracy! * 100).toStringAsFixed(1)}% accuracy'
-                      : 'Current model: —',
-                  style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.textPrimary(context)),
-                ),
-              ),
-              ElevatedButton.icon(
-                onPressed: (isRunning || _isTriggeringRetrain) ? null : _confirmRetrain,
-                icon: isRunning
-                    ? const SizedBox(width: 14, height: 14, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
-                    : const Icon(Icons.model_training, size: 16),
-                label: Text(isRunning ? 'Training...' : 'Retrain Model'),
-                style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFF0EA5A4), foregroundColor: Colors.white),
-              ),
-            ],
-          ),
-          if (isRunning) ...[
-            const SizedBox(height: 8),
-            Text(
-              'Retraining is running as a separate process - this app keeps working normally and will hot-load the new model automatically when it finishes (usually a few minutes).',
-              style: TextStyle(fontSize: 11, color: AppColors.textSecondary(context)),
-            ),
-          ],
-          if (_retrainMessage != null) ...[
-            const SizedBox(height: 8),
-            Text(_retrainMessage!, style: const TextStyle(fontSize: 11, color: Color(0xFF0EA5A4))),
-          ],
-          if (_trainingStatus['lastError'] != null) ...[
-            const SizedBox(height: 8),
-            Text('Last retrain failed: ${_trainingStatus['lastError']}', style: const TextStyle(fontSize: 11, color: Colors.redAccent)),
-          ],
-          const SizedBox(height: 14),
-          Text('Previous Versions', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: AppColors.textPrimary(context))),
-          const SizedBox(height: 6),
-          if (_isLoadingBackups)
-            const Padding(
-              padding: EdgeInsets.symmetric(vertical: 8),
-              child: Center(child: CircularProgressIndicator(strokeWidth: 2)),
-            )
-          else if (_modelBackups.isEmpty)
-            Text('No previous versions yet - they appear here after your first retrain.',
-                style: TextStyle(fontSize: 11, color: AppColors.textSecondary(context)))
-          else
-            ..._modelBackups.map((backup) {
-              final acc = (backup['accuracy'] as num?)?.toDouble();
-              return Padding(
-                padding: const EdgeInsets.only(bottom: 6.0),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        '${backup['timestamp']}${acc != null ? ' - ${(acc * 100).toStringAsFixed(1)}%' : ''}',
-                        style: TextStyle(fontSize: 11, color: AppColors.textSecondary(context)),
-                      ),
-                    ),
-                    TextButton(
-                      onPressed: isRunning ? null : () => _confirmRestore(backup),
-                      child: const Text('Restore', style: TextStyle(fontSize: 11)),
-                    ),
-                  ],
-                ),
-              );
-            }),
-        ],
-      ),
-    );
+    return _twoColumnPage(right, const <Widget>[], const <Widget>[]);
   }
 
   Widget _buildAdminsSection(BuildContext context) {

@@ -491,56 +491,6 @@ class ApiService {
     });
   }
 
-  /// Admin-only: starts a model retrain as a separate OS process on the
-  /// server (see backend/main.py's _run_retrain_subprocess) - returns
-  /// immediately; poll fetchModelTrainingStatus() for progress.
-  static Future<void> triggerModelRetrain() {
-    return _withRetry('Could not start the retrain', () async {
-      final headers = await _authHeaders();
-      final response = await http
-          .post(Uri.parse('$baseUrl/api/admin/model/retrain'), headers: headers)
-          .timeout(const Duration(seconds: 10));
-      if (response.statusCode != 200) throw _errorFor(response);
-    });
-  }
-
-  static Future<Map<String, dynamic>> fetchModelTrainingStatus() {
-    return _withRetry('Could not load training status', () async {
-      final headers = await _authHeaders();
-      final response = await http
-          .get(Uri.parse('$baseUrl/api/admin/model/status'), headers: headers)
-          .timeout(const Duration(seconds: 10));
-      if (response.statusCode != 200) throw _errorFor(response);
-      return jsonDecode(response.body) as Map<String, dynamic>;
-    });
-  }
-
-  static Future<List<Map<String, dynamic>>> fetchModelBackups() {
-    return _withRetry('Could not load previous model versions', () async {
-      final headers = await _authHeaders();
-      final response = await http
-          .get(Uri.parse('$baseUrl/api/admin/model/backups'), headers: headers)
-          .timeout(const Duration(seconds: 10));
-      if (response.statusCode != 200) throw _errorFor(response);
-      final List<dynamic> data = jsonDecode(response.body);
-      return data.cast<Map<String, dynamic>>();
-    });
-  }
-
-  static Future<void> restoreModelBackup(String timestamp) {
-    return _withRetry('Could not restore that model version', () async {
-      final headers = await _authHeaders();
-      final response = await http
-          .post(
-            Uri.parse('$baseUrl/api/admin/model/restore'),
-            headers: headers,
-            body: jsonEncode({'timestamp': timestamp}),
-          )
-          .timeout(const Duration(seconds: 10));
-      if (response.statusCode != 200) throw _errorFor(response);
-    });
-  }
-
   /// Admin-only: the 5 most and 5 least recommended programmes across every
   /// student recommendation ever persisted.
   static Future<Map<String, dynamic>> fetchProgrammePopularity() {
