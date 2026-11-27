@@ -1,0 +1,15 @@
+
+┌─────────────────────────────────────────────────────────┐
+│ A new version of Flutter is available!                  │
+│                                                         │
+│ To update to the latest version, run "flutter upgrade". │
+└─────────────────────────────────────────────────────────┘
+Analyzing 2 items...                                            
+No issues found! (ran in 90.9s)
+analyze exit 0
+00:00 +0: loading C:/Users/fatma/Downloads/testing2/flutter_app/test/career_note_card_test.dart
+00:00 +0: the card names the programme and the grade that is short
+00:01 +1: a cutoff shortfall is shown with the subject-or-points explanation
+00:01 +2: nothing is shown when no programme is being held back
+00:01 +3: All tests passed!
+test exit 0

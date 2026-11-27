@@ -28,6 +28,27 @@ def test_a_student_short_of_medicine_is_told_which_grade_is_short():
     assert any(r.startswith("English:") and "D+" in r for r in notes[0]["reasons"])
 
 
+MEETS_SUBJECTS_NOT_CUTOFF = {"Mathematics": "B", "English": "B", "Kiswahili": "B", "Chemistry": "B+", "Biology": "B+",
+                             "Physics": "B", "Geography": "B"}
+
+
+def test_a_student_who_meets_the_subjects_but_not_the_cutoff_is_told_about_the_cutoff():
+    assert main.unmet_requirements(MEETS_SUBJECTS_NOT_CUTOFF, main.CATALOG_BY_TITLE[MBCHB]["minimumSubjectRequirements"]) == []
+    notes = main.programmes_missed_for_career(MEETS_SUBJECTS_NOT_CUTOFF, ["Medical Doctor (Physician/Surgeon)"], "B")
+    assert [n["programme"] for n in notes] == [MBCHB]
+    assert len(notes[0]["reasons"]) == 1
+    reason = notes[0]["reasons"][0]
+    assert reason.startswith("Cluster points: yours are ") and "lowest latest cutoff is 45.0" in reason
+    assert reason.endswith("Cutoffs change every year.")
+
+
+def test_a_short_grade_and_low_points_are_both_reported():
+    grades = {**MEETS_SUBJECTS_NOT_CUTOFF, "English": "D+"}
+    reasons = main.programmes_missed_for_career(grades, ["Medical Doctor (Physician/Surgeon)"], "B")[0]["reasons"]
+    assert any(r.startswith("English:") and "D+" in r for r in reasons)
+    assert any(r.startswith("Cluster points:") for r in reasons)
+
+
 def test_a_student_who_qualifies_gets_no_note():
     assert main.programmes_missed_for_career(STRONG, ["Medical Doctor (Physician/Surgeon)"]) == []
 

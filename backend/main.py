@@ -908,17 +908,28 @@ def get_recommendations(payload: StudentProfilePayload, decoded: dict = Depends(
     return {"recommendations": results, "message": message}
 
 
-def programmes_missed_for_career(grades: Dict[str, str], careers: List[str]) -> list:
+def programmes_missed_for_career(grades: Dict[str, str], careers: List[str], mean_grade: str = "C+") -> list:
     """For each career the student named, the programmes that lead to it which the student cannot
-    be admitted to yet, with the grades that are missing. Programmes the student does qualify for
-    are left out, so an empty list means nothing is being held back."""
+    be admitted to yet, with every reason: subject grades below the requirement, and cluster points
+    below the latest cutoff at every university offering it (the same two checks that keep a
+    programme out of the results). Programmes the student does qualify for are left out, so an
+    empty list means nothing is being held back."""
     notes = []
+    agg = aggregate_points(grades, mean_grade)
     for career in careers:
         for title in ASPIRATION_MAP.get(career, []):
             programme = CATALOG_BY_TITLE.get(title)
             if programme is None or programme.get("status") == "inactive":
                 continue
             reasons = unmet_requirements(grades, programme.get("minimumSubjectRequirements") or {})
+            cwp = cluster_weighted_points(raw_cluster_points(grades, programme["clusterSubjects"], mean_grade), agg)
+            summary = university_cutoff_summary(cwp, programme.get("offeringUniversities"), programme.get("averageCutoff"))
+            if summary is not None and summary["meets"] == 0:
+                where = f" ({summary['lowestUniversity']})" if summary["lowestUniversity"] else ""
+                reasons.append(
+                    f"Cluster points: yours are {cwp:.1f}, and the lowest latest cutoff is {summary['lowest']:.1f}{where}. "
+                    "Cutoffs change every year."
+                )
             if reasons:
                 notes.append({"career": career, "programme": title, "reasons": reasons})
     return notes
@@ -926,9 +937,10 @@ def programmes_missed_for_career(grades: Dict[str, str], careers: List[str]) -> 
 
 @app.post("/api/career-note")
 def career_note(payload: StudentProfilePayload, decoded: dict = Depends(rate_limited_user)):
-    """Tells a student why a programme for the career they named is not among their results,
-    in terms of the exact subject grades. Nothing is saved."""
-    return programmes_missed_for_career(payload.grades or {}, payload.aspirations or [])
+    """Tells a student why a programme for the career they named is not among their results:
+    the subject grades that are short and, if their cluster points are below every university's
+    latest cutoff, by how much. Nothing is saved."""
+    return programmes_missed_for_career(payload.grades or {}, payload.aspirations or [], payload.kcseMeanGrade or "C+")
 
 
 SHORTLIST_LIMIT = 30

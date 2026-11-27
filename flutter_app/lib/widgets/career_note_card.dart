@@ -7,7 +7,8 @@ import '../theme/app_colors.dart';
 typedef CareerNoteLoader = Future<List<Map<String, dynamic>>> Function(StudentProfile profile);
 
 /// Under the results: for a career the student named, which programmes are not shown because a subject
-/// grade is short, and which grade it is. Shows nothing when no programme is being held back.
+/// grade is short or the cluster points are below every university's latest cutoff, and by how much.
+/// Shows nothing when no programme is being held back.
 class CareerNoteCard extends StatefulWidget {
   final StudentProfile profile;
   final CareerNoteLoader? loader;
@@ -55,7 +56,7 @@ class _CareerNoteCardState extends State<CareerNoteCard> {
               ),
               const SizedBox(height: 4),
               Text(
-                'These programmes are not in your results because a subject grade is below what the course asks for.',
+                'These programmes are not in your results because a subject grade or your cluster points are below what the course asks for.',
                 style: TextStyle(fontSize: 12, color: AppColors.textSecondary(context), height: 1.4),
               ),
               const SizedBox(height: 10),
