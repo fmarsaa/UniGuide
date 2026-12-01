@@ -13,6 +13,7 @@ import 'screens/admin_dashboard_screen.dart';
 import 'screens/programme_detail_screen.dart';
 import 'screens/programme_catalog_screen.dart';
 import 'screens/shortlist_screen.dart';
+import 'screens/welcome_screen.dart';
 import 'screens/feedback_dialog.dart';
 import 'models/student_profile.dart';
 import 'models/recommendation.dart';
@@ -349,6 +350,22 @@ class _StudentHomeState extends State<StudentHome> {
   bool _hasRequestedRecommendations = false;
   bool _isShowingCachedRecommendations = false;
   DateTime? _cachedRecommendationsAt;
+  bool _showWelcome = false;
+
+  /// First name for the welcome greeting: the name given at sign-up, or the
+  /// profile name if that is a real name rather than the email fallback.
+  String? _firstName() {
+    final candidates = [
+      FirebaseAuth.instance.currentUser?.displayName,
+      _currentProfile.fullName,
+    ];
+    for (final name in candidates) {
+      final trimmed = name?.trim() ?? '';
+      if (trimmed.isEmpty || trimmed.contains('@') || trimmed.startsWith('Candidate')) continue;
+      return trimmed.split(RegExp(r'\s+')).first;
+    }
+    return null;
+  }
 
   @override
   void initState() {
@@ -357,6 +374,8 @@ class _StudentHomeState extends State<StudentHome> {
     // Start on Profile Setup: recommendations only make sense once the
     // student has actually submitted their academic and career profile.
     _currentTabIndex = _currentProfile.grades.isEmpty ? 1 : 0;
+    // A student with no profile yet sees a short welcome first.
+    _showWelcome = _currentProfile.grades.isEmpty;
     if (_currentTabIndex == 0) {
       _loadRecommendations();
     }
@@ -411,6 +430,14 @@ class _StudentHomeState extends State<StudentHome> {
     final isDark = themeController.mode == ThemeMode.dark ||
         (themeController.mode == ThemeMode.system &&
             MediaQuery.platformBrightnessOf(context) == Brightness.dark);
+
+    if (_showWelcome) {
+      return WelcomeScreen(
+        firstName: _firstName(),
+        onGetStarted: () => setState(() => _showWelcome = false),
+        onSignOut: widget.onLogout,
+      );
+    }
 
     final List<Widget> studentPages = [
       _buildRecommendationsTab(),

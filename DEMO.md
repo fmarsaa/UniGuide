@@ -52,11 +52,13 @@ Expected results are in `logs/demo_profiles.txt` (v4 model).
    and Empathy & Human Care; career Medical Doctor (Physician/Surgeon).
 2. Undecided student: mean B; Maths B, English B+, Kiswahili B, Chemistry B-,
    Biology B, History & Government A-, Business Studies B+; interests Journalism & Media
-   Production and Social Research & Community Development; strengths Team Collaboration
+   Production, Social Research & Community Development and Business Systems & Enterprise
+   Technology; strengths Team Collaboration
    and Creative Problem Solving; career Not sure yet.
 3. C+ mean, meets no programme's subject requirements: mean C+; Maths D+, English C-,
-   Kiswahili B, Chemistry D+, CRE A, Home Science B+, Art & Design B-; interest
-   Hospitality & Guest Services; strength Creative Problem Solving; career Not sure yet.
+   Kiswahili B, Chemistry D+, CRE A, Home Science B+, Art & Design B-; interests
+   Hospitality & Guest Services and Tourism & Destination Management; strengths
+   Creative Problem Solving and Team Collaboration; career Not sure yet.
    Expected: no programmes and the message "No programmes match your subject grades."
 
 ## If something does not work

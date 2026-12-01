@@ -283,12 +283,33 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
     return _meanEligible;
   }
 
-  bool get _isComplete =>
-      _subjectsComplete &&
-      _selectedInterests.isNotEmpty &&
-      _selectedStrengths.isNotEmpty;
+  // How many interests and strengths a student picks. The model was trained on
+  // profiles with 2-3 of each (backend/synthetic_data_generator.py), so the app
+  // keeps students inside that range.
+  static const int _minInterests = 2;
+  static const int _maxInterests = 3;
+  static const int _minStrengths = 2;
+  static const int _maxStrengths = 2;
 
-  void _toggleItem(List<String> list, String item) {
+  bool get _interestsValid =>
+      _selectedInterests.length >= _minInterests &&
+      _selectedInterests.length <= _maxInterests;
+
+  bool get _strengthsValid =>
+      _selectedStrengths.length >= _minStrengths &&
+      _selectedStrengths.length <= _maxStrengths;
+
+  bool get _isComplete => _subjectsComplete && _interestsValid && _strengthsValid;
+
+  void _toggleItem(List<String> list, String item, int max, String noun) {
+    if (!list.contains(item) && list.length >= max) {
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(SnackBar(
+          content: Text('You can pick up to $max $noun. Remove one to choose another.'),
+        ));
+      return;
+    }
     setState(() {
       if (list.contains(item)) {
         list.remove(item);
@@ -338,9 +359,9 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
       case 0:
         return _subjectsComplete;
       case 1:
-        return _selectedInterests.isNotEmpty;
+        return _interestsValid;
       case 2:
-        return _selectedStrengths.isNotEmpty;
+        return _strengthsValid;
       default:
         return true; // optional - an undecided student can simply continue
     }
@@ -351,9 +372,9 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
       case 0:
         return 'Choose a grade for every subject and reach at least a C+ mean to continue.';
       case 1:
-        return 'Pick at least one interest to continue.';
+        return 'Pick 2 or 3 interests to continue.';
       case 2:
-        return 'Pick at least one strength to continue.';
+        return 'Pick exactly 2 strengths to continue.';
       default:
         return '';
     }
@@ -527,22 +548,22 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
       case 1:
         return _buildPickerStep(
           title: 'What are you interested in?',
-          subtitle: 'Pick the areas you enjoy most. Open a heading, or search for a topic. Choose from any heading - you are not limited to one.',
+          subtitle: 'Pick 2 or 3 areas you enjoy most (${_selectedInterests.length} of $_maxInterests chosen). Open a heading, or search for a topic. Choose from any heading - you are not limited to one.',
           child: GroupedOptionPicker(
             groups: withOtherGroup(kInterestGroups, _availableInterests),
             selected: _selectedInterests,
-            onToggle: (o) => _toggleItem(_selectedInterests, o),
+            onToggle: (o) => _toggleItem(_selectedInterests, o, _maxInterests, 'interests'),
             searchHint: 'Search interests',
           ),
         );
       case 2:
         return _buildPickerStep(
           title: 'What are your personal strengths?',
-          subtitle: 'Choose your personal strengths and attributes that describe you.',
+          subtitle: 'Choose the 2 strengths that describe you best (${_selectedStrengths.length} of $_maxStrengths chosen).',
           child: FlatOptionChips(
             options: _availableStrengths,
             selected: _selectedStrengths,
-            onToggle: (o) => _toggleItem(_selectedStrengths, o),
+            onToggle: (o) => _toggleItem(_selectedStrengths, o, _maxStrengths, 'strengths'),
           ),
         );
       default:
