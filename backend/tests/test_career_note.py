@@ -38,7 +38,7 @@ def test_a_student_who_meets_the_subjects_but_not_the_cutoff_is_told_about_the_c
     assert [n["programme"] for n in notes] == [MBCHB]
     assert len(notes[0]["reasons"]) == 1
     reason = notes[0]["reasons"][0]
-    assert reason.startswith("Cluster points: yours are ") and "lowest latest cutoff is 45.0" in reason
+    assert reason.startswith("Cluster points: yours are ") and "lowest latest cutoff is 44.4 (Kisii University)" in reason
     assert reason.endswith("Cutoffs change every year.")
 
 

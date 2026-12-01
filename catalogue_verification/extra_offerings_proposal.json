@@ -1,0 +1,1157 @@
+{
+  "prog_mbchb": {
+    "title": "Bachelor of Medicine and Bachelor of Surgery (MBChB)",
+    "add": [
+      {
+        "officialInstitution": "KISII UNIVERSITY",
+        "officialProgramme": "BACHELOR OF MEDICINE AND BACHELOR OF SURGERY",
+        "kuccpsCode": "1087131",
+        "latestCutoff": 44.434,
+        "previousCutoff": 44.012,
+        "knownUniversityName": "Kisii University"
+      },
+      {
+        "officialInstitution": "MASINDE MULIRO UNIVERSITY OF SCIENCE & TECHNOLOGY",
+        "officialProgramme": "BACHELOR OF MEDICINE AND BACHELOR OF SURGERY",
+        "kuccpsCode": "1082131",
+        "latestCutoff": 44.435,
+        "previousCutoff": 44.026,
+        "knownUniversityName": "Masinde Muliro University of Science and Technology"
+      }
+    ]
+  },
+  "prog_pharm": {
+    "title": "Bachelor of Pharmacy (BPharm)",
+    "add": [
+      {
+        "officialInstitution": "JOMO KENYATTA UNIVERSITY OF AGRICULTURE AND TECHNOLOGY",
+        "officialProgramme": "BACHELOR OF PHARMACY",
+        "kuccpsCode": "1249129",
+        "latestCutoff": 43.872,
+        "previousCutoff": 43.483,
+        "knownUniversityName": "Jomo Kenyatta University (JKUAT)"
+      },
+      {
+        "officialInstitution": "KISII UNIVERSITY",
+        "officialProgramme": "BACHELOR OF PHARMACY",
+        "kuccpsCode": "1087129",
+        "latestCutoff": 43.111,
+        "previousCutoff": 43.003,
+        "knownUniversityName": "Kisii University"
+      },
+      {
+        "officialInstitution": "MOUNT KENYA UNIVERSITY",
+        "officialProgramme": "BACHELOR OF PHARMACY",
+        "kuccpsCode": "1279129",
+        "latestCutoff": 42.989,
+        "previousCutoff": 39.982,
+        "knownUniversityName": "Mount Kenya University"
+      }
+    ]
+  },
+  "prog_nursing": {
+    "title": "Bachelor of Science in Nursing",
+    "add": [
+      {
+        "officialInstitution": "KISII UNIVERSITY",
+        "officialProgramme": "BACHELOR OF SCIENCE IN NURSING",
+        "kuccpsCode": "1087132",
+        "latestCutoff": 42.08,
+        "previousCutoff": 41.825,
+        "knownUniversityName": "Kisii University"
+      },
+      {
+        "officialInstitution": "MASINDE MULIRO UNIVERSITY OF SCIENCE & TECHNOLOGY",
+        "officialProgramme": "BACHELOR OF SCIENCE (NURSING)",
+        "kuccpsCode": "1082132",
+        "latestCutoff": 42.475,
+        "previousCutoff": 41.939,
+        "knownUniversityName": "Masinde Muliro University of Science and Technology"
+      },
+      {
+        "officialInstitution": "MOI UNIVERSITY",
+        "officialProgramme": "BACHELOR OF SCIENCE (NURSING)",
+        "kuccpsCode": "1253132",
+        "latestCutoff": 42.39,
+        "previousCutoff": 42.216,
+        "knownUniversityName": "Moi University"
+      }
+    ]
+  },
+  "prog_ics": {
+    "title": "Bachelor of Science in Informatics and Computer Science",
+    "add": [
+      {
+        "officialInstitution": "KENYATTA UNIVERSITY",
+        "officialProgramme": "BACHELOR OF SCIENCE (COMPUTER SCIENCE)",
+        "kuccpsCode": "1111115",
+        "latestCutoff": 43.497,
+        "previousCutoff": 43.23,
+        "knownUniversityName": "Kenyatta University"
+      },
+      {
+        "officialInstitution": "KISII UNIVERSITY",
+        "officialProgramme": "BACHELOR OF SCIENCE IN COMPUTER SCIENCE",
+        "kuccpsCode": "1087115",
+        "latestCutoff": 23.41,
+        "previousCutoff": 23.378,
+        "knownUniversityName": "Kisii University"
+      },
+      {
+        "officialInstitution": "MASENO UNIVERSITY",
+        "officialProgramme": "BACHELOR OF SCIENCE (COMPUTER SCIENCE)",
+        "kuccpsCode": "1229115",
+        "latestCutoff": 38.155,
+        "previousCutoff": 37.84,
+        "knownUniversityName": "Maseno University"
+      }
+    ]
+  },
+  "prog_se": {
+    "title": "Bachelor of Science in Software Engineering",
+    "add": [
+      {
+        "officialInstitution": "MURANG'A UNIVERSITY OF TECHNOLOGY",
+        "officialProgramme": "BACHELOR OF SCIENCE IN SOFTWARE ENGINEERING",
+        "kuccpsCode": "1246542",
+        "latestCutoff": 38.437,
+        "previousCutoff": 37.792,
+        "knownUniversityName": "Murang'a University of Technology"
+      },
+      {
+        "officialInstitution": "CO-OPERATIVE UNIVERSITY OF KENYA",
+        "officialProgramme": "BACHELOR OF SCIENCE IN SOFTWARE ENGINEERING",
+        "kuccpsCode": "1080542",
+        "latestCutoff": 40.162,
+        "previousCutoff": 39.959,
+        "knownUniversityName": "Co-operative University of Kenya"
+      },
+      {
+        "officialInstitution": "KIRINYAGA UNIVERSITY",
+        "officialProgramme": "BACHELOR OF SCIENCE IN SOFTWARE ENGINEERING",
+        "kuccpsCode": "1079542",
+        "latestCutoff": 33.884,
+        "previousCutoff": 32.249,
+        "knownUniversityName": null
+      },
+      {
+        "officialInstitution": "UNIVERSITY OF EASTERN AFRICA, BARATON",
+        "officialProgramme": "BACHELOR OF SCIENCE IN SOFTWARE ENGINEERING",
+        "kuccpsCode": "1181542",
+        "latestCutoff": 25.573,
+        "previousCutoff": 18.638,
+        "knownUniversityName": null
+      }
+    ]
+  },
+  "prog_bbit": {
+    "title": "Bachelor of Science in Business Information Technology (BBIT)",
+    "add": [
+      {
+        "officialInstitution": "JOMO KENYATTA UNIVERSITY OF AGRICULTURE AND TECHNOLOGY",
+        "officialProgramme": "BACHELOR OF BUSINESS INFORMATION TECHNOLOGY",
+        "kuccpsCode": "1249244",
+        "latestCutoff": 34.173,
+        "previousCutoff": 33.016,
+        "knownUniversityName": "Jomo Kenyatta University (JKUAT)"
+      },
+      {
+        "officialInstitution": "MOUNT KENYA UNIVERSITY",
+        "officialProgramme": "BACHELOR OF BUSINESS INFORMATION TECHNOLOGY",
+        "kuccpsCode": "1279244",
+        "latestCutoff": 27.32,
+        "previousCutoff": 21.444,
+        "knownUniversityName": "Mount Kenya University"
+      },
+      {
+        "officialInstitution": "MERU UNIVERSITY OF SCIENCE AND TECHNOLOGY",
+        "officialProgramme": "BACHELOR OF BUSINESS INFORMATION TECHNOLOGY",
+        "kuccpsCode": "1240244",
+        "latestCutoff": 26.523,
+        "previousCutoff": 21.444,
+        "knownUniversityName": "Meru University of Science and Technology"
+      },
+      {
+        "officialInstitution": "SOUTH EASTERN KENYA UNIVERSITY",
+        "officialProgramme": "BACHELOR OF BUSINESS INFORMATION TECHNOLOGY",
+        "kuccpsCode": "1166244",
+        "latestCutoff": 21.375,
+        "previousCutoff": 21.444,
+        "knownUniversityName": "South Eastern Kenya University"
+      }
+    ]
+  },
+  "prog_eee": {
+    "title": "Bachelor of Science in Electrical and Electronic Engineering",
+    "add": [
+      {
+        "officialInstitution": "KENYATTA UNIVERSITY",
+        "officialProgramme": "BACHELOR OF SCIENCE (ELECTRICAL & ELECTRONICS ENGINEERING)",
+        "kuccpsCode": "1111117",
+        "latestCutoff": 42.275,
+        "previousCutoff": 42.125,
+        "knownUniversityName": "Kenyatta University"
+      },
+      {
+        "officialInstitution": "MOI UNIVERSITY",
+        "officialProgramme": "BACHELOR OF ENGINEERING (ELECTRICAL AND ELECTRONICS ENGINEERING)",
+        "kuccpsCode": "1253617",
+        "latestCutoff": 36.366,
+        "previousCutoff": 35.911,
+        "knownUniversityName": "Moi University"
+      },
+      {
+        "officialInstitution": "CHUKA UNIVERSITY",
+        "officialProgramme": "BACHELOR OF SCIENCE IN ELECTRICAL AND ELECTRONICS ENGINEERING",
+        "kuccpsCode": "1105117",
+        "latestCutoff": 35.699,
+        "previousCutoff": 37.673,
+        "knownUniversityName": "Chuka University"
+      }
+    ]
+  },
+  "prog_civil": {
+    "title": "Bachelor of Science in Civil Engineering",
+    "add": [
+      {
+        "officialInstitution": "KENYATTA UNIVERSITY",
+        "officialProgramme": "BACHELOR OF SCIENCE (CIVIL ENGINEERING)",
+        "kuccpsCode": "1111116",
+        "latestCutoff": 42.574,
+        "previousCutoff": 42.148,
+        "knownUniversityName": "Kenyatta University"
+      },
+      {
+        "officialInstitution": "SOUTH EASTERN KENYA UNIVERSITY",
+        "officialProgramme": "BACHELOR OF SCIENCE (CIVIL ENGINEERING)",
+        "kuccpsCode": "1166116",
+        "latestCutoff": 34.851,
+        "previousCutoff": 35.858,
+        "knownUniversityName": "South Eastern Kenya University"
+      },
+      {
+        "officialInstitution": "TECHNICAL UNIVERSITY OF MOMBASA",
+        "officialProgramme": "BACHELOR OF SCIENCE IN CIVIL ENGINEERING",
+        "kuccpsCode": "1063116",
+        "latestCutoff": 38.391,
+        "previousCutoff": 38.702,
+        "knownUniversityName": "Technical University of Mombasa"
+      }
+    ]
+  },
+  "prog_law": {
+    "title": "Bachelor of Laws (LLB)",
+    "add": [
+      {
+        "officialInstitution": "JOMO KENYATTA UNIVERSITY OF AGRICULTURE AND TECHNOLOGY",
+        "officialProgramme": "BACHELOR OF LAWS (LLB)",
+        "kuccpsCode": "1249134",
+        "latestCutoff": 41.184,
+        "previousCutoff": 41.254,
+        "knownUniversityName": "Jomo Kenyatta University (JKUAT)"
+      },
+      {
+        "officialInstitution": "KENYATTA UNIVERSITY",
+        "officialProgramme": "BACHELOR OF LAWS (LLB)",
+        "kuccpsCode": "1111134",
+        "latestCutoff": 41.643,
+        "previousCutoff": 41.278,
+        "knownUniversityName": "Kenyatta University"
+      },
+      {
+        "officialInstitution": "MOUNT KENYA UNIVERSITY",
+        "officialProgramme": "BACHELOR OF LAWS (LLB)",
+        "kuccpsCode": "1279134",
+        "latestCutoff": 40.474,
+        "previousCutoff": 39.748,
+        "knownUniversityName": "Mount Kenya University"
+      },
+      {
+        "officialInstitution": "EGERTON UNIVERSITY",
+        "officialProgramme": "BACHELOR OF LAWS (LLB)",
+        "kuccpsCode": "1057134",
+        "latestCutoff": 39.534,
+        "previousCutoff": 39.86,
+        "knownUniversityName": "Egerton University"
+      }
+    ]
+  },
+  "prog_actuarial": {
+    "title": "Bachelor of Science in Actuarial Science",
+    "add": [
+      {
+        "officialInstitution": "KENYATTA UNIVERSITY",
+        "officialProgramme": "BACHELOR OF SCIENCE (ACTUARIAL SCIENCE)",
+        "kuccpsCode": "1111107",
+        "latestCutoff": 34.474,
+        "previousCutoff": 31.842,
+        "knownUniversityName": "Kenyatta University"
+      },
+      {
+        "officialInstitution": "MOI UNIVERSITY",
+        "officialProgramme": "BACHELOR OF SCIENCE (ACTUARIAL SCIENCE)",
+        "kuccpsCode": "1253107",
+        "latestCutoff": 24.905,
+        "previousCutoff": 24.923,
+        "knownUniversityName": "Moi University"
+      },
+      {
+        "officialInstitution": "EGERTON UNIVERSITY",
+        "officialProgramme": "BACHELOR OF SCIENCE (ACTUARIAL SCIENCE)",
+        "kuccpsCode": "1057107",
+        "latestCutoff": 32.262,
+        "previousCutoff": 28.868,
+        "knownUniversityName": "Egerton University"
+      },
+      {
+        "officialInstitution": "MERU UNIVERSITY OF SCIENCE AND TECHNOLOGY",
+        "officialProgramme": "BACHELOR OF SCIENCE (ACTUARIAL SCIENCE)",
+        "kuccpsCode": "1240107",
+        "latestCutoff": 18.831,
+        "previousCutoff": 19.914,
+        "knownUniversityName": "Meru University of Science and Technology"
+      }
+    ]
+  },
+  "prog_bcom": {
+    "title": "Bachelor of Commerce (BCom) - Finance & Accounting",
+    "add": [
+      {
+        "officialInstitution": "KENYATTA UNIVERSITY",
+        "officialProgramme": "BACHELOR OF COMMERCE (B.COM)",
+        "kuccpsCode": "1111133",
+        "latestCutoff": 32.613,
+        "previousCutoff": 30.779,
+        "knownUniversityName": "Kenyatta University"
+      },
+      {
+        "officialInstitution": "TECHNICAL UNIVERSITY OF KENYA",
+        "officialProgramme": "BACHELOR OF COMMERCE (B.COM)",
+        "kuccpsCode": "1112133",
+        "latestCutoff": 30.286,
+        "previousCutoff": 29.07,
+        "knownUniversityName": "Technical University of Kenya"
+      },
+      {
+        "officialInstitution": "MERU UNIVERSITY OF SCIENCE AND TECHNOLOGY",
+        "officialProgramme": "BACHELOR OF COMMERCE (B.COM)",
+        "kuccpsCode": "1240133",
+        "latestCutoff": 21.375,
+        "previousCutoff": 21.444,
+        "knownUniversityName": "Meru University of Science and Technology"
+      },
+      {
+        "officialInstitution": "RONGO UNIVERSITY",
+        "officialProgramme": "BACHELOR OF COMMERCE (B.COM)",
+        "kuccpsCode": "1073133",
+        "latestCutoff": 21.375,
+        "previousCutoff": 21.444,
+        "knownUniversityName": "Rongo University"
+      }
+    ]
+  },
+  "prog_dental": {
+    "title": "Bachelor of Dental Surgery (BDS)",
+    "add": []
+  },
+  "prog_vet": {
+    "title": "Bachelor of Veterinary Medicine (BVM)",
+    "add": []
+  },
+  "prog_nutrition": {
+    "title": "Bachelor of Science in Food, Nutrition and Dietetics",
+    "add": [
+      {
+        "officialInstitution": "SOUTH EASTERN KENYA UNIVERSITY",
+        "officialProgramme": "BACHELOR OF SCIENCE (FOOD NUTRITION AND DIETETICS)",
+        "kuccpsCode": "1166190",
+        "latestCutoff": 15.864,
+        "previousCutoff": 17.043,
+        "knownUniversityName": "South Eastern Kenya University"
+      },
+      {
+        "officialInstitution": "PWANI UNIVERSITY",
+        "officialProgramme": "BACHELOR OF SCIENCE (FOOD NUTRITION & DIETETICS)",
+        "kuccpsCode": "1117190",
+        "latestCutoff": 15.864,
+        "previousCutoff": 17.043,
+        "knownUniversityName": "Pwani University"
+      }
+    ]
+  },
+  "prog_mech": {
+    "title": "Bachelor of Science in Mechanical Engineering",
+    "add": [
+      {
+        "officialInstitution": "SOUTH EASTERN KENYA UNIVERSITY",
+        "officialProgramme": "BACHELOR OF SCIENCE (MECHANICAL ENGINEERING)",
+        "kuccpsCode": "1166118",
+        "latestCutoff": 31.83,
+        "previousCutoff": 33.403,
+        "knownUniversityName": "South Eastern Kenya University"
+      },
+      {
+        "officialInstitution": "TECHNICAL UNIVERSITY OF MOMBASA",
+        "officialProgramme": "BACHELOR OF SCIENCE IN MECHANICAL ENGINEERING",
+        "kuccpsCode": "1063118",
+        "latestCutoff": 37.156,
+        "previousCutoff": 36.813,
+        "knownUniversityName": "Technical University of Mombasa"
+      }
+    ]
+  },
+  "prog_arch": {
+    "title": "Bachelor of Architecture",
+    "add": [
+      {
+        "officialInstitution": "JOMO KENYATTA UNIVERSITY OF AGRICULTURE AND TECHNOLOGY",
+        "officialProgramme": "BACHELOR OF ARCHITECTURAL STUDIES/BACHELOR OF ARCHITECTURE",
+        "kuccpsCode": "1249564",
+        "latestCutoff": 41.803,
+        "previousCutoff": 42.528,
+        "knownUniversityName": "Jomo Kenyatta University (JKUAT)"
+      },
+      {
+        "officialInstitution": "TECHNICAL UNIVERSITY OF MOMBASA",
+        "officialProgramme": "BACHELOR OF ARCHITECTURAL STUDIES/BACHELOR OF ARCHITECTURE",
+        "kuccpsCode": "1063102",
+        "latestCutoff": 38.365,
+        "previousCutoff": 40.571,
+        "knownUniversityName": "Technical University of Mombasa"
+      }
+    ]
+  },
+  "prog_qs": {
+    "title": "Bachelor of Quantity Surveying",
+    "add": []
+  },
+  "prog_math": {
+    "title": "Bachelor of Science in Mathematics",
+    "add": [
+      {
+        "officialInstitution": "MAASAI MARA UNIVERSITY",
+        "officialProgramme": "BACHELOR OF SCIENCE (MATHEMATICS)",
+        "kuccpsCode": "1165109",
+        "latestCutoff": 18.831,
+        "previousCutoff": 19.914,
+        "knownUniversityName": "Maasai Mara University"
+      },
+      {
+        "officialInstitution": "SOUTH EASTERN KENYA UNIVERSITY",
+        "officialProgramme": "BACHELOR OF SCIENCE (MATHEMATICS)",
+        "kuccpsCode": "1166109",
+        "latestCutoff": 18.831,
+        "previousCutoff": 19.914,
+        "knownUniversityName": "South Eastern Kenya University"
+      },
+      {
+        "officialInstitution": "PWANI UNIVERSITY",
+        "officialProgramme": "BACHELOR OF SCIENCE (MATHEMATICS)",
+        "kuccpsCode": "1117109",
+        "latestCutoff": 18.831,
+        "previousCutoff": 19.914,
+        "knownUniversityName": "Pwani University"
+      }
+    ]
+  },
+  "prog_econ": {
+    "title": "Bachelor of Economics",
+    "add": [
+      {
+        "officialInstitution": "MASINDE MULIRO UNIVERSITY OF SCIENCE & TECHNOLOGY",
+        "officialProgramme": "BACHELOR OF ECONOMICS",
+        "kuccpsCode": "1082146",
+        "latestCutoff": 18.831,
+        "previousCutoff": 19.914,
+        "knownUniversityName": "Masinde Muliro University of Science and Technology"
+      },
+      {
+        "officialInstitution": "MOUNT KENYA UNIVERSITY",
+        "officialProgramme": "BACHELOR OF ECONOMICS",
+        "kuccpsCode": "1279146",
+        "latestCutoff": 18.831,
+        "previousCutoff": 19.914,
+        "knownUniversityName": "Mount Kenya University"
+      }
+    ]
+  },
+  "prog_jmc": {
+    "title": "Bachelor of Arts in Journalism and Mass Communication",
+    "add": [
+      {
+        "officialInstitution": "MASINDE MULIRO UNIVERSITY OF SCIENCE & TECHNOLOGY",
+        "officialProgramme": "BACHELOR OF JOURNALISM & MASS COMMUNICATION",
+        "kuccpsCode": "1082181",
+        "latestCutoff": 28.014,
+        "previousCutoff": 30.615,
+        "knownUniversityName": "Masinde Muliro University of Science and Technology"
+      },
+      {
+        "officialInstitution": "UNIVERSITY OF EASTERN AFRICA, BARATON",
+        "officialProgramme": "BACHELOR OF ARTS IN JOURNALISM AND MASS COMMUNICATION",
+        "kuccpsCode": "1181242",
+        "latestCutoff": 22.449,
+        "previousCutoff": 22.916,
+        "knownUniversityName": null
+      }
+    ]
+  },
+  "prog_agri": {
+    "title": "Bachelor of Science in Agriculture",
+    "add": [
+      {
+        "officialInstitution": "CHUKA UNIVERSITY",
+        "officialProgramme": "BACHELOR OF SCIENCE (AGRICULTURE)",
+        "kuccpsCode": "1105122",
+        "latestCutoff": 15.864,
+        "previousCutoff": 17.043,
+        "knownUniversityName": "Chuka University"
+      },
+      {
+        "officialInstitution": "UNIVERSITY OF ELDORET",
+        "officialProgramme": "BACHELOR OF SCIENCE (AGRICULTURE)",
+        "kuccpsCode": "1114122",
+        "latestCutoff": 15.864,
+        "previousCutoff": 24.913,
+        "knownUniversityName": "University of Eldoret"
+      }
+    ]
+  },
+  "prog_indchem": {
+    "title": "Bachelor of Science in Industrial Chemistry",
+    "add": [
+      {
+        "officialInstitution": "KISII UNIVERSITY",
+        "officialProgramme": "BACHELOR OF SCIENCE (INDUSTRIAL CHEMISTRY)",
+        "kuccpsCode": "1087108",
+        "latestCutoff": 15.683,
+        "previousCutoff": 15.982,
+        "knownUniversityName": "Kisii University"
+      },
+      {
+        "officialInstitution": "MOUNT KENYA UNIVERSITY",
+        "officialProgramme": "BACHELOR OF SCIENCE (INDUSTRIAL CHEMISTRY)",
+        "kuccpsCode": "1279108",
+        "latestCutoff": 15.683,
+        "previousCutoff": 15.982,
+        "knownUniversityName": "Mount Kenya University"
+      }
+    ]
+  },
+  "prog_micro": {
+    "title": "Bachelor of Science in Microbiology",
+    "add": [
+      {
+        "officialInstitution": "KISII UNIVERSITY",
+        "officialProgramme": "BACHELOR OF SCIENCE (MICROBIOLOGY)",
+        "kuccpsCode": "1087123",
+        "latestCutoff": 15.683,
+        "previousCutoff": 16.974,
+        "knownUniversityName": "Kisii University"
+      },
+      {
+        "officialInstitution": "MAASAI MARA UNIVERSITY",
+        "officialProgramme": "BACHELOR OF SCIENCE (MICROBIOLOGY)",
+        "kuccpsCode": "1165123",
+        "latestCutoff": 15.683,
+        "previousCutoff": 16.974,
+        "knownUniversityName": "Maasai Mara University"
+      }
+    ]
+  },
+  "prog_foodsci": {
+    "title": "Bachelor of Science in Food Science and Technology",
+    "add": [
+      {
+        "officialInstitution": "MASINDE MULIRO UNIVERSITY OF SCIENCE & TECHNOLOGY",
+        "officialProgramme": "BACHELOR OF SCIENCE (FOOD SCIENCE AND TECHNOLOGY)",
+        "kuccpsCode": "1082124",
+        "latestCutoff": 15.864,
+        "previousCutoff": 17.043,
+        "knownUniversityName": "Masinde Muliro University of Science and Technology"
+      }
+    ]
+  },
+  "prog_stats": {
+    "title": "Bachelor of Science in Statistics",
+    "add": [
+      {
+        "officialInstitution": "MOUNT KENYA UNIVERSITY",
+        "officialProgramme": "BACHELOR OF SCIENCE IN STATISTICS",
+        "kuccpsCode": "1279163",
+        "latestCutoff": 18.831,
+        "previousCutoff": 19.914,
+        "knownUniversityName": "Mount Kenya University"
+      },
+      {
+        "officialInstitution": "SOUTH EASTERN KENYA UNIVERSITY",
+        "officialProgramme": "BACHELOR OF SCIENCE (STATISTICS)",
+        "kuccpsCode": "1166163",
+        "latestCutoff": 18.831,
+        "previousCutoff": 19.914,
+        "knownUniversityName": "South Eastern Kenya University"
+      }
+    ]
+  },
+  "prog_edsci": {
+    "title": "Bachelor of Education (Science)",
+    "add": [
+      {
+        "officialInstitution": "KISII UNIVERSITY",
+        "officialProgramme": "BACHELOR OF EDUCATION (SCIENCE)",
+        "kuccpsCode": "1087137",
+        "latestCutoff": 31.945,
+        "previousCutoff": 32.322,
+        "knownUniversityName": "Kisii University"
+      }
+    ]
+  },
+  "prog_edarts": {
+    "title": "Bachelor of Education (Arts)",
+    "add": [
+      {
+        "officialInstitution": "KISII UNIVERSITY",
+        "officialProgramme": "BACHELOR OF EDUCATION (ARTS)",
+        "kuccpsCode": "1087135",
+        "latestCutoff": 29.991,
+        "previousCutoff": 30.144,
+        "knownUniversityName": "Kisii University"
+      }
+    ]
+  },
+  "prog_pubhealth": {
+    "title": "Bachelor of Science in Public Health",
+    "add": [
+      {
+        "officialInstitution": "JOMO KENYATTA UNIVERSITY OF AGRICULTURE AND TECHNOLOGY",
+        "officialProgramme": "BACHELOR OF SCIENCE IN PUBLIC HEALTH",
+        "kuccpsCode": "1249732",
+        "latestCutoff": 37.245,
+        "previousCutoff": 37.235,
+        "knownUniversityName": "Jomo Kenyatta University (JKUAT)"
+      }
+    ]
+  },
+  "prog_socio": {
+    "title": "Bachelor of Arts in Sociology",
+    "add": [
+      {
+        "officialInstitution": "TECHNICAL UNIVERSITY OF MOMBASA",
+        "officialProgramme": "BACHELOR OF ARTS IN SOCIOLOGY",
+        "kuccpsCode": "1063806",
+        "latestCutoff": 22.449,
+        "previousCutoff": 22.916,
+        "knownUniversityName": "Technical University of Mombasa"
+      }
+    ]
+  },
+  "prog_socialwork": {
+    "title": "Bachelor of Social Work",
+    "add": [
+      {
+        "officialInstitution": "ST PAULS UNIVERSITY",
+        "officialProgramme": "BACHELOR OF ARTS (SOCIAL WORK)",
+        "kuccpsCode": "1107144",
+        "latestCutoff": 22.449,
+        "previousCutoff": 22.916,
+        "knownUniversityName": null
+      }
+    ]
+  },
+  "prog_counsel": {
+    "title": "Bachelor of Arts in Counseling Psychology",
+    "add": [
+      {
+        "officialInstitution": "AFRICA NAZARENE UNIVERSITY",
+        "officialProgramme": "BACHELOR OF ARTS (COUNSELLING PSYCHOLOGY)",
+        "kuccpsCode": "1078337",
+        "latestCutoff": 22.449,
+        "previousCutoff": 22.916,
+        "knownUniversityName": "Africa Nazarene University"
+      }
+    ]
+  },
+  "prog_bizmgmt": {
+    "title": "Bachelor of Business Management",
+    "add": [
+      {
+        "officialInstitution": "MOUNT KENYA UNIVERSITY",
+        "officialProgramme": "BACHELOR OF BUSINESS MANAGEMENT",
+        "kuccpsCode": "1279151",
+        "latestCutoff": 21.375,
+        "previousCutoff": 21.444,
+        "knownUniversityName": "Mount Kenya University"
+      }
+    ]
+  },
+  "prog_tourism": {
+    "title": "Bachelor of Tourism Management",
+    "add": [
+      {
+        "officialInstitution": "MOI UNIVERSITY",
+        "officialProgramme": "BACHELOR OF TOURISM MANAGEMENT",
+        "kuccpsCode": "1253157",
+        "latestCutoff": 22.394,
+        "previousCutoff": 25.632,
+        "knownUniversityName": "Moi University"
+      }
+    ]
+  },
+  "prog_hospitality": {
+    "title": "Bachelor of Science in Hospitality Management",
+    "add": [
+      {
+        "officialInstitution": "MOUNT KENYA UNIVERSITY",
+        "officialProgramme": "BACHELOR OF SCIENCE IN HOSPITALITY MANAGEMENT",
+        "kuccpsCode": "1279224",
+        "latestCutoff": 27.515,
+        "previousCutoff": 27.433,
+        "knownUniversityName": "Mount Kenya University"
+      },
+      {
+        "officialInstitution": "KABARAK UNIVERSITY",
+        "officialProgramme": "BACHELOR OF SCIENCE IN HOSPITALITY MANAGEMENT",
+        "kuccpsCode": "1061224",
+        "latestCutoff": 21.375,
+        "previousCutoff": 21.444,
+        "knownUniversityName": "Kabarak University"
+      },
+      {
+        "officialInstitution": "KENYA METHODIST UNIVERSITY",
+        "officialProgramme": "BACHELOR OF SCIENCE IN HOSPITALITY MANAGEMENT",
+        "kuccpsCode": "1077224",
+        "latestCutoff": 21.375,
+        "previousCutoff": 21.444,
+        "knownUniversityName": null
+      },
+      {
+        "officialInstitution": "GRETSA UNIVERSITY",
+        "officialProgramme": "BACHELOR OF SCIENCE IN HOSPITALITY MANAGEMENT",
+        "kuccpsCode": "1088224",
+        "latestCutoff": 21.375,
+        "previousCutoff": 21.444,
+        "knownUniversityName": null
+      }
+    ]
+  },
+  "prog_realestate": {
+    "title": "Bachelor of Science in Real Estate Management",
+    "add": [
+      {
+        "officialInstitution": "JOMO KENYATTA UNIVERSITY OF AGRICULTURE AND TECHNOLOGY",
+        "officialProgramme": "BACHELOR OF REAL ESTATE",
+        "kuccpsCode": "1249300",
+        "latestCutoff": 32.654,
+        "previousCutoff": 35.982,
+        "knownUniversityName": "Jomo Kenyatta University (JKUAT)"
+      },
+      {
+        "officialInstitution": "KENYATTA UNIVERSITY",
+        "officialProgramme": "BACHELOR OF SCIENCE (REAL ESTATE)",
+        "kuccpsCode": "1111300",
+        "latestCutoff": 32.041,
+        "previousCutoff": 34.531,
+        "knownUniversityName": "Kenyatta University"
+      },
+      {
+        "officialInstitution": "UNIVERSITY OF NAIROBI",
+        "officialProgramme": "BACHELOR OF REAL ESTATE",
+        "kuccpsCode": "1263300",
+        "latestCutoff": 33.529,
+        "previousCutoff": 36.881,
+        "knownUniversityName": "University of Nairobi"
+      }
+    ]
+  },
+  "prog_chemeng": {
+    "title": "Bachelor of Engineering in Chemical Engineering",
+    "add": []
+  },
+  "prog_hrm": {
+    "title": "Bachelor of Science in Human Resource Management",
+    "add": [
+      {
+        "officialInstitution": "KENYATTA UNIVERSITY",
+        "officialProgramme": "BACHELOR OF HUMAN RESOURCE MANAGEMENT",
+        "kuccpsCode": "1111189",
+        "latestCutoff": 33.99,
+        "previousCutoff": 32.725,
+        "knownUniversityName": "Kenyatta University"
+      }
+    ]
+  },
+  "prog_intlbiz": {
+    "title": "Bachelor of Science in International Business Management",
+    "add": []
+  },
+  "prog_urbanplan": {
+    "title": "Bachelor of Urban and Regional Planning",
+    "add": [
+      {
+        "officialInstitution": "TECHNICAL UNIVERSITY OF KENYA",
+        "officialProgramme": "BACHELOR OF THE BUILT ENVIRONMENT (URBAN AND REGIONAL PLANNING)",
+        "kuccpsCode": "1112472",
+        "latestCutoff": 27.264,
+        "previousCutoff": 26.529,
+        "knownUniversityName": "Technical University of Kenya"
+      }
+    ]
+  },
+  "prog_geomatics": {
+    "title": "Bachelor of Science in Geomatics and Geospatial Information Systems",
+    "add": [
+      {
+        "officialInstitution": "MASINDE MULIRO UNIVERSITY OF SCIENCE & TECHNOLOGY",
+        "officialProgramme": "BACHELOR OF SCIENCE (GEOSPATIAL INFORMATION SCIENCE)",
+        "kuccpsCode": "1082719",
+        "latestCutoff": 15.683,
+        "previousCutoff": 17.363,
+        "knownUniversityName": "Masinde Muliro University of Science and Technology"
+      }
+    ]
+  },
+  "prog_medlabsci": {
+    "title": "Bachelor of Science in Medical Laboratory Sciences",
+    "add": [
+      {
+        "officialInstitution": "KISII UNIVERSITY",
+        "officialProgramme": "BACHELOR OF SCIENCE IN MEDICAL LABORATORY SCIENCES",
+        "kuccpsCode": "1087194",
+        "latestCutoff": 38.842,
+        "previousCutoff": 38.7,
+        "knownUniversityName": "Kisii University"
+      },
+      {
+        "officialInstitution": "MOUNT KENYA UNIVERSITY",
+        "officialProgramme": "BACHELOR OF SCIENCE IN MEDICAL LABORATORY SCIENCES",
+        "kuccpsCode": "1279194",
+        "latestCutoff": 37.868,
+        "previousCutoff": 37.079,
+        "knownUniversityName": "Mount Kenya University"
+      },
+      {
+        "officialInstitution": "MERU UNIVERSITY OF SCIENCE AND TECHNOLOGY",
+        "officialProgramme": "BACHELOR OF SCIENCE IN MEDICAL LABORATORY SCIENCES",
+        "kuccpsCode": "1240194",
+        "latestCutoff": 38.08,
+        "previousCutoff": 38.188,
+        "knownUniversityName": "Meru University of Science and Technology"
+      }
+    ]
+  },
+  "prog_physio": {
+    "title": "Bachelor of Science in Physiotherapy",
+    "add": [
+      {
+        "officialInstitution": "MASINDE MULIRO UNIVERSITY OF SCIENCE & TECHNOLOGY",
+        "officialProgramme": "BACHELOR OF SCIENCE (PHYSIOTHERAPY)",
+        "kuccpsCode": "1082465",
+        "latestCutoff": 32.168,
+        "previousCutoff": 35.876,
+        "knownUniversityName": "Masinde Muliro University of Science and Technology"
+      },
+      {
+        "officialInstitution": "AMREF INTERNATIONAL UNIVERSITY",
+        "officialProgramme": "BACHELOR OF SCIENCE (PHYSIOTHERAPY)",
+        "kuccpsCode": "4275465",
+        "latestCutoff": 26.188,
+        "previousCutoff": 31.865,
+        "knownUniversityName": null
+      }
+    ]
+  },
+  "prog_commhealth": {
+    "title": "Bachelor of Science in Community Health and Development",
+    "add": [
+      {
+        "officialInstitution": "KISII UNIVERSITY",
+        "officialProgramme": "BACHELOR OF SCIENCE IN COMMUNITY HEALTH AND DEVELOPMENT",
+        "kuccpsCode": "1087423",
+        "latestCutoff": 24.064,
+        "previousCutoff": 25.528,
+        "knownUniversityName": "Kisii University"
+      },
+      {
+        "officialInstitution": "MOUNT KENYA UNIVERSITY",
+        "officialProgramme": "BACHELOR OF SCIENCE IN COMMUNITY HEALTH AND DEVELOPMENT",
+        "kuccpsCode": "1279423",
+        "latestCutoff": 15.864,
+        "previousCutoff": 17.043,
+        "knownUniversityName": "Mount Kenya University"
+      },
+      {
+        "officialInstitution": "UNIVERSITY OF EMBU",
+        "officialProgramme": "BACHELOR OF SCIENCE IN COMMUNITY HEALTH AND DEVELOPMENT",
+        "kuccpsCode": "1093423",
+        "latestCutoff": 25.523,
+        "previousCutoff": 25.02,
+        "knownUniversityName": null
+      }
+    ]
+  },
+  "prog_datasci": {
+    "title": "Bachelor of Science in Data Science and Analytics",
+    "add": [
+      {
+        "officialInstitution": "MERU UNIVERSITY OF SCIENCE AND TECHNOLOGY",
+        "officialProgramme": "BACHELOR OF SCIENCE DATA SCIENCE",
+        "kuccpsCode": "1240409",
+        "latestCutoff": 30.696,
+        "previousCutoff": 19.914,
+        "knownUniversityName": "Meru University of Science and Technology"
+      },
+      {
+        "officialInstitution": "CO-OPERATIVE UNIVERSITY OF KENYA",
+        "officialProgramme": "BACHELOR OF SCIENCE IN DATA SCIENCE",
+        "kuccpsCode": "1080409",
+        "latestCutoff": 34.371,
+        "previousCutoff": 28.948,
+        "knownUniversityName": "Co-operative University of Kenya"
+      }
+    ]
+  },
+  "prog_biochem": {
+    "title": "Bachelor of Science in Biochemistry",
+    "add": [
+      {
+        "officialInstitution": "KISII UNIVERSITY",
+        "officialProgramme": "BACHELOR OF SCIENCE (BIOCHEMISTRY)",
+        "kuccpsCode": "1087112",
+        "latestCutoff": 15.683,
+        "previousCutoff": 16.974,
+        "knownUniversityName": "Kisii University"
+      },
+      {
+        "officialInstitution": "MASINDE MULIRO UNIVERSITY OF SCIENCE & TECHNOLOGY",
+        "officialProgramme": "BACHELOR OF SCIENCE (BIOCHEMISTRY)",
+        "kuccpsCode": "1082112",
+        "latestCutoff": 23.504,
+        "previousCutoff": 16.974,
+        "knownUniversityName": "Masinde Muliro University of Science and Technology"
+      },
+      {
+        "officialInstitution": "MOI UNIVERSITY",
+        "officialProgramme": "BACHELOR OF SCIENCE (BIOCHEMISTRY)",
+        "kuccpsCode": "1253112",
+        "latestCutoff": 25.581,
+        "previousCutoff": 27.542,
+        "knownUniversityName": "Moi University"
+      }
+    ]
+  },
+  "prog_physics": {
+    "title": "Bachelor of Science in Physics",
+    "add": [
+      {
+        "officialInstitution": "MAASAI MARA UNIVERSITY",
+        "officialProgramme": "BACHELOR OF SCIENCE (PHYSICS)",
+        "kuccpsCode": "1165366",
+        "latestCutoff": 15.683,
+        "previousCutoff": 16.974,
+        "knownUniversityName": "Maasai Mara University"
+      },
+      {
+        "officialInstitution": "PWANI UNIVERSITY",
+        "officialProgramme": "BACHELOR OF SCIENCE (PHYSICS)",
+        "kuccpsCode": "1117366",
+        "latestCutoff": 15.683,
+        "previousCutoff": 16.974,
+        "knownUniversityName": "Pwani University"
+      },
+      {
+        "officialInstitution": "RONGO UNIVERSITY",
+        "officialProgramme": "BACHELOR OF SCIENCE (PHYSICS)",
+        "kuccpsCode": "1073366",
+        "latestCutoff": 15.683,
+        "previousCutoff": 16.974,
+        "knownUniversityName": "Rongo University"
+      }
+    ]
+  },
+  "prog_chem": {
+    "title": "Bachelor of Science in Chemistry",
+    "add": [
+      {
+        "officialInstitution": "MASINDE MULIRO UNIVERSITY OF SCIENCE & TECHNOLOGY",
+        "officialProgramme": "BACHELOR OF SCIENCE (CHEMISTRY)",
+        "kuccpsCode": "1082513",
+        "latestCutoff": 15.683,
+        "previousCutoff": 16.974,
+        "knownUniversityName": "Masinde Muliro University of Science and Technology"
+      },
+      {
+        "officialInstitution": "UNIVERSITY OF NAIROBI",
+        "officialProgramme": "BACHELOR OF SCIENCE (CHEMISTRY)",
+        "kuccpsCode": "1263513",
+        "latestCutoff": 21.213,
+        "previousCutoff": 16.974,
+        "knownUniversityName": "University of Nairobi"
+      },
+      {
+        "officialInstitution": "PWANI UNIVERSITY",
+        "officialProgramme": "BACHELOR OF SCIENCE (CHEMISTRY)",
+        "kuccpsCode": "1117513",
+        "latestCutoff": 15.683,
+        "previousCutoff": 16.974,
+        "knownUniversityName": "Pwani University"
+      }
+    ]
+  },
+  "prog_procurement": {
+    "title": "Bachelor of Procurement and Logistics Management",
+    "add": [
+      {
+        "officialInstitution": "MERU UNIVERSITY OF SCIENCE AND TECHNOLOGY",
+        "officialProgramme": "BACHELOR OF PROCUREMENT AND LOGISTICS MANAGEMENT",
+        "kuccpsCode": "1240250",
+        "latestCutoff": 21.375,
+        "previousCutoff": 21.444,
+        "knownUniversityName": "Meru University of Science and Technology"
+      },
+      {
+        "officialInstitution": "KABARAK UNIVERSITY",
+        "officialProgramme": "BACHELOR OF PROCUREMENT AND LOGISTICS MANAGEMENT",
+        "kuccpsCode": "1061250",
+        "latestCutoff": 21.375,
+        "previousCutoff": 21.444,
+        "knownUniversityName": "Kabarak University"
+      },
+      {
+        "officialInstitution": "KCA UNIVERSITY",
+        "officialProgramme": "BACHELOR OF PROCUREMENT AND LOGISTICS MANAGEMENT",
+        "kuccpsCode": "1103250",
+        "latestCutoff": 21.375,
+        "previousCutoff": 21.444,
+        "knownUniversityName": "KCA University"
+      },
+      {
+        "officialInstitution": "MULTIMEDIA UNIVERSITY OF KENYA",
+        "officialProgramme": "BACHELOR OF PROCUREMENT AND LOGISTICS MANAGEMENT",
+        "kuccpsCode": "1164250",
+        "latestCutoff": 21.375,
+        "previousCutoff": 21.444,
+        "knownUniversityName": null
+      }
+    ]
+  },
+  "prog_envsci": {
+    "title": "Bachelor of Science in Environmental Science",
+    "add": [
+      {
+        "officialInstitution": "JOMO KENYATTA UNIVERSITY OF AGRICULTURE AND TECHNOLOGY",
+        "officialProgramme": "BACHELOR OF SCIENCE IN ENVIRONMENTAL SCIENCE",
+        "kuccpsCode": "1249213",
+        "latestCutoff": 25.137,
+        "previousCutoff": 29.744,
+        "knownUniversityName": "Jomo Kenyatta University (JKUAT)"
+      },
+      {
+        "officialInstitution": "KENYATTA UNIVERSITY",
+        "officialProgramme": "BACHELOR OF ENVIRONMENTAL SCIENCE",
+        "kuccpsCode": "1111213",
+        "latestCutoff": 15.864,
+        "previousCutoff": 27.664,
+        "knownUniversityName": "Kenyatta University"
+      },
+      {
+        "officialInstitution": "KISII UNIVERSITY",
+        "officialProgramme": "BACHELOR OF SCIENCE IN ENVIRONMENTAL SCIENCE",
+        "kuccpsCode": "1087213",
+        "latestCutoff": 15.864,
+        "previousCutoff": 17.043,
+        "knownUniversityName": "Kisii University"
+      },
+      {
+        "officialInstitution": "MASINDE MULIRO UNIVERSITY OF SCIENCE & TECHNOLOGY",
+        "officialProgramme": "BACHELOR OF SCIENCE (ENVIRONMENTAL SCIENCE)",
+        "kuccpsCode": "1082213",
+        "latestCutoff": 15.864,
+        "previousCutoff": 17.043,
+        "knownUniversityName": "Masinde Muliro University of Science and Technology"
+      }
+    ]
+  },
+  "prog_forestry": {
+    "title": "Bachelor of Science in Forestry",
+    "add": [
+      {
+        "officialInstitution": "SOUTH EASTERN KENYA UNIVERSITY",
+        "officialProgramme": "BACHELOR OF SCIENCE IN FORESTRY",
+        "kuccpsCode": "1166389",
+        "latestCutoff": 15.864,
+        "previousCutoff": 17.043,
+        "knownUniversityName": "South Eastern Kenya University"
+      },
+      {
+        "officialInstitution": "UNIVERSITY OF KABIANGA",
+        "officialProgramme": "BACHELOR OF SCIENCE (FORESTRY)",
+        "kuccpsCode": "1118330",
+        "latestCutoff": 15.864,
+        "previousCutoff": 17.043,
+        "knownUniversityName": "University of Kabianga"
+      }
+    ]
+  },
+  "prog_biomedeng": {
+    "title": "Bachelor of Science in Biomedical Engineering",
+    "add": []
+  },
+  "prog_polsci": {
+    "title": "Bachelor of Arts in Political Science and Public Administration",
+    "add": [
+      {
+        "officialInstitution": "MAASAI MARA UNIVERSITY",
+        "officialProgramme": "BACHELOR OF ARTS (POLITICAL SCIENCE & PUBLIC ADMINISTRATION)",
+        "kuccpsCode": "1165550",
+        "latestCutoff": 22.449,
+        "previousCutoff": 26.453,
+        "knownUniversityName": "Maasai Mara University"
+      },
+      {
+        "officialInstitution": "KARATINA UNIVERSITY",
+        "officialProgramme": "BACHELOR OF ARTS IN POLITICAL SCIENCE AND PUBLIC ADMINISTRATION",
+        "kuccpsCode": "1244550",
+        "latestCutoff": 22.449,
+        "previousCutoff": 24.33,
+        "knownUniversityName": null
+      },
+      {
+        "officialInstitution": "GARISSA UNIVERSITY",
+        "officialProgramme": "BACHELOR OF ARTS (POLITICAL SCIENCE AND PUBLIC ADMINISTRATION)",
+        "kuccpsCode": "1096550",
+        "latestCutoff": 22.449,
+        "previousCutoff": 22.916,
+        "knownUniversityName": null
+      }
+    ]
+  },
+  "prog_criminology": {
+    "title": "Bachelor of Arts in Criminology and Security Studies",
+    "add": [
+      {
+        "officialInstitution": "EGERTON UNIVERSITY",
+        "officialProgramme": "BACHELOR OF ARTS (CRIMINOLOGY AND SECURITY STUDIES)",
+        "kuccpsCode": "1057136",
+        "latestCutoff": 28.019,
+        "previousCutoff": 30.426,
+        "knownUniversityName": "Egerton University"
+      },
+      {
+        "officialInstitution": "UNIVERSITY OF EMBU",
+        "officialProgramme": "BACHELOR OF ARTS (CRIMINOLOGY AND SECURITY STUDIES)",
+        "kuccpsCode": "1093136",
+        "latestCutoff": 22.449,
+        "previousCutoff": 26.443,
+        "knownUniversityName": null
+      },
+      {
+        "officialInstitution": "LAIKIPIA UNIVERSITY",
+        "officialProgramme": "BACHELOR OF ARTS (CRIMINOLOGY AND SECURITY STUDIES)",
+        "kuccpsCode": "1176136",
+        "latestCutoff": 22.449,
+        "previousCutoff": 25.44,
+        "knownUniversityName": null
+      }
+    ]
+  }
+}
